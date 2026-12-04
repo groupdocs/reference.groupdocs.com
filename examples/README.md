@@ -55,7 +55,8 @@ editor** ship derived Node.js snippets because `node-java`'s native build fails 
 environment (no usable prebuilt), so they can't be locally compile-run. The derivation follows the
 proven conversion/viewer node-java pattern (`groupdocs.<ClassName>`, camelCase methods, explicit
 `.close()`). Signature's `Signature` class has no `close()`; its snippet calls `.dispose()`, which the
-Java harness compiles.
+Java harness compiles. Merger's `Merger` class has none either: the 26.4 jar declares `dispose()` only, and
+`@groupdocs/groupdocs.merger` 24.12.0 adds no `close`, so its snippet calls `.dispose()` too.
 ⁶ re-verified 2026-11-26 against `groupdocs-viewer-net` 26.11.0, with .NET 26.10.0 and Java 26.9. The snippet is
 the products page hero of 26.11 (a `render_pdf_to_html()` function); licensed, it renders a 4-page PDF to four
 HTML pages. The .NET harness builds and runs. The Node.js snippet was checked, not run: `node --check` passes,
@@ -67,3 +68,6 @@ assembly, classification, markdown, parser (no npm package); and comparison, red
 watermark (npm package exists, but the site has no Node.js API-reference content for them yet).
 Redaction's were re-verified 2026-11-13: .NET 26.10.0, Java 26.10 and `groupdocs-redaction-net` 26.11.0, whose
 snippet redacts "Emily Johnson" in the Docs' `sample.pdf`.
+Merger's were re-verified 2026-12-04: .NET 26.11.0 (`dotnet build`), Java 26.4 (`mvn compile`) and
+`groupdocs-merger-net` 26.12.0. The Python snippet is the products page hero of 26.12 (a `merge_pdf_files()`
+function); licensed, it joins a 6-page and a 2-page PDF into an 8-page `merged.pdf`.

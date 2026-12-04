@@ -370,14 +370,13 @@ merger:
 
       // Merge the PDF files and save the output
       merger.save("merged.pdf");
-      merger.close();
+      merger.dispose();
   python:
     lang: python
     code: |
       from groupdocs.merger import Merger
 
-      def run():
-
+      def merge_pdf_files():
           # Load the original PDF file
           with Merger("sample1.pdf") as merger:
 
@@ -386,6 +385,9 @@ merger:
 
               # Combine the PDF files and save the output
               merger.save("merged.pdf")
+
+      if __name__ == "__main__":
+          merge_pdf_files()
 watermark:
   net:
     lang: csharp

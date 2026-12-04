@@ -2,8 +2,7 @@
 # Source: products/content/merger/python-net/_index.en.md
 from groupdocs.merger import Merger
 
-def run():
-
+def merge_pdf_files():
     # Load the original PDF file
     with Merger("sample1.pdf") as merger:
 
@@ -12,5 +11,6 @@ def run():
 
         # Combine the PDF files and save the output
         merger.save("merged.pdf")
-run()
 
+if __name__ == "__main__":
+    merge_pdf_files()

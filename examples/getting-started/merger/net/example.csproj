@@ -7,6 +7,6 @@
     <AssemblyName>example</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="GroupDocs.Merger" Version="*" />
+    <PackageReference Include="GroupDocs.Merger" Version="26.11.0" />
   </ItemGroup>
 </Project>

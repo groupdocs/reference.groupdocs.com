@@ -10,6 +10,15 @@ tags), so changes accumulate under **[Unreleased]**.
 ## [Unreleased]
 
 ### Changed
+- **GroupDocs.Merger's getting-started tabs follow its 26.12 Python release.** The Python tab is the
+  products.groupdocs.com hero of 26.12 character for character: the same PDF merge, now inside a
+  `merge_pdf_files()` function with a `__main__` guard, where it was a `run()` nobody called. Its harness
+  `examples/getting-started/merger/python/example.py` runs on `groupdocs-merger-net` 26.12.0: licensed, a 6-page
+  and a 2-page PDF give an 8-page `merged.pdf`. The Node.js tab ended with `merger.close()`, which
+  `@groupdocs/groupdocs.merger` does not have: the Java `Merger` it wraps declares `dispose()` only (26.4 jar),
+  and the package adds no `close`, so the tab now calls `merger.dispose()`, as Signature's does. The .NET
+  harness pins 26.11.0 (it floated on `*`) and builds; the Java one compiles against 26.4. The .NET and Java
+  tabs keep their code.
 - **GroupDocs.Viewer's getting-started tabs follow its 26.11 release.** The Python tab is the products.groupdocs.com
   hero of 26.11 character for character: the same PDF-to-HTML render, now inside a `render_pdf_to_html()` function
   with a `__main__` guard. Its harness `examples/getting-started/viewer/python/example.py` runs on
