@@ -1,6 +1,6 @@
 {
   "annotation": {
-    "latest": "26.10.0",
+    "latest": "26.12.0",
     "platforms": {
       "java": {
         "url": "https://releases.groupdocs.com/annotation/java/release-notes/",
@@ -8,7 +8,7 @@
       },
       "net": {
         "url": "https://releases.groupdocs.com/annotation/net/release-notes/",
-        "version": "26.10.0"
+        "version": "26.12.0"
       },
       "python": {
         "url": "https://releases.groupdocs.com/annotation/python-net/release-notes/",
