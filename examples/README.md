@@ -71,3 +71,8 @@ snippet redacts "Emily Johnson" in the Docs' `sample.pdf`.
 Merger's were re-verified 2026-12-04: .NET 26.11.0 (`dotnet build`), Java 26.4 (`mvn compile`) and
 `groupdocs-merger-net` 26.12.0. The Python snippet is the products page hero of 26.12 (a `merge_pdf_files()`
 function); licensed, it joins a 6-page and a 2-page PDF into an 8-page `merged.pdf`.
+Metadata's were re-verified 2026-12-10: .NET 26.11.0 (`dotnet build`), Java 26.11 (`mvn compile`) and
+`groupdocs-metadata-net` 26.12.0. The Python snippet is the products page hero of 26.12, which prints the format's
+name (`file_format.name`): `FileFormat` is an `IntEnum`, and from Python 3.11 an f-string printed its number. Licensed,
+it reads a 2-page XLSX as `SPREADSHEET`. The Node.js snippet's `Metadata(String)`, `sanitize()`, `save(String)` and
+`close()` are all in the 26.1 jar that `@groupdocs/groupdocs.metadata` 26.7.1 downloads.

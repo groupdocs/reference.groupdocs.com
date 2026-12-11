@@ -538,7 +538,7 @@ metadata:
           with Metadata("./input.xlsx") as metadata:
               # Process metadata from the document
               info = metadata.get_document_info()
-              print(f"File format: {info.file_type.file_format}")
+              print(f"File format: {info.file_type.file_format.name}")
               print(f"File extension: {info.file_type.extension}")
               print(f"MIME Type: {info.file_type.mime_type}")
               print(f"Number of pages: {info.page_count}")

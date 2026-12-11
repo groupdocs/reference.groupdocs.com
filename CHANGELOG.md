@@ -10,6 +10,13 @@ tags), so changes accumulate under **[Unreleased]**.
 ## [Unreleased]
 
 ### Changed
+- **GroupDocs.Metadata's getting-started tabs follow its 26.12 Python release.** The Python tab stays the
+  products.groupdocs.com hero character for character, which now prints `info.file_type.file_format.name`: the format
+  is an `IntEnum`, and from Python 3.11 an f-string printed `File format: 2` where 3.10 printed
+  `FileFormat.SPREADSHEET`. Its harness `examples/getting-started/metadata/python/example.py` runs on
+  `groupdocs-metadata-net` 26.12.0: licensed, a 2-page XLSX reads as `SPREADSHEET`. The .NET harness pins 26.11.0 (it
+  floated on `*`) and builds; the Java one moves from 26.1 to 26.11 and compiles. The .NET, Java and Node.js tabs keep
+  their code; the Node.js one's members are in the 26.1 jar that `@groupdocs/groupdocs.metadata` 26.7.1 downloads.
 - **GroupDocs.Merger's getting-started tabs follow its 26.12 Python release.** The Python tab is the
   products.groupdocs.com hero of 26.12 character for character: the same PDF merge, now inside a
   `merge_pdf_files()` function with a `__main__` guard, where it was a `run()` nobody called. Its harness
