@@ -16,10 +16,11 @@
 #   removed    delete the redirect objects, but only if they are still redirects (head-object guard).
 #
 # Required env:
-#   BUCKET      e.g. reference.groupdocs.com   (staging: reference2.groupdocs.com)
+#   BUCKET      e.g. reference.groupdocs.com   (staging: qa-reference-groupdocs-com)
 #   REGION      e.g. us-west-2
 #   AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY   creds for BUCKET
 # Optional env:
+#   OBJECT_ACL        canned ACL for redirect objects (QA Ceph needs public-read)
 #   CF_DISTRIBUTION   CloudFront distribution id -> invalidate the affected product prefixes
 #   VERIFY_BASE       host to curl when verifying (e.g. https://reference.groupdocs.com)
 #   MAP_FILE          default: <repo>/redirects/redirects.map
@@ -37,7 +38,7 @@ dry(){ [ "${DRY_RUN:-0}" = "1" ]; }
 put_redirect(){ # key location
   dry && { echo "   would write $1 (301 -> $2)"; return 0; }
   aws s3api put-object --bucket "$BUCKET" --key "$1" \
-    --website-redirect-location "$2" --content-type "text/html" \
+    --website-redirect-location "$2" --content-type "text/html" ${OBJECT_ACL:+--acl "$OBJECT_ACL"} \
     --region "$REGION" >/dev/null
   echo "   wrote s3://$BUCKET/$1 (301 -> $2)"
 }

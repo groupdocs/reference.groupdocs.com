@@ -1,4 +1,1 @@
-[[deployment.targets]]
-name = "Stage"
-URL = "s3://reference2.groupdocs.com/?prefix=signature/&region=us-west-2"
-
+# Staging is uploaded with `aws s3 sync` by .github/workflows/deploy_product.yml.

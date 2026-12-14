@@ -1,5 +1,5 @@
 # Paths that must NEVER be redirected, one per line, even when a rule in
-# reference2.groupdocs.com.redirects.txt matches them. Read by the same Lambda@Edge function.
+# qa-reference.groupdocs.com.redirects.txt matches them. Read by the same Lambda@Edge function.
 #
 # Why this file exists: several legacy rules collapse a trailing member segment (`/index/`,
 # `/fields/`, `/properties/`, `/events/`) onto its parent, because those segments used to be

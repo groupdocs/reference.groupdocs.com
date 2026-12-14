@@ -1,0 +1,96 @@
+# Redirect rules for qa-reference.groupdocs.com (staging). One `rewrite <pattern> <target> permanent;` per
+# line, FIRST MATCH WINS (top to bottom). QA is served straight from Ceph S3, which does not read this
+# file: the rules apply only once a redirector is set up in front of qa-reference.groupdocs.com.
+# Keep the file at the repo root.
+#
+# Provenance: maintained by infra from 2022-10 to 2025-03, then lost when `main`'s history was
+# rewritten for the June-2026 modernization - 855972156b re-created the file with locale rules
+# only, dropping all 59 legacy rules. Recovered from
+#   git show origin/bunny.net-migration:reference.groupdocs.com.redirects.txt
+# and repaired on the way in:
+#   * 4 rules ended `$permanent;` (stray `$`) and so had never applied  -> `permanent;`
+#   * 1 rule had a TAB between `rewrite` and its pattern                -> single space
+#   * 1 watermark target had a doubled slash (`groupdocs.com//watermark`) -> single slash
+# Two of the 59 recovered rules were dropped deliberately:
+#   * `rewrite /tutorials/ https://tutorials.groupdocs.com/ permanent;` - unanchored and first,
+#     so it shadowed the next rule and threw the path away. The anchored rule below covers it.
+#   * `rewrite ^/viewer/net/groupdocs.viewer.options/webdocumentoptions(.*) ...` - obsolete;
+#     `WebDocumentOptions` exists again (7 live pages) and the rule would redirect them away.
+#
+# ⚠️ These rules run on every request to the domain. Several of them collapse a trailing member
+# segment (`/index/`, `/fields/`, `/properties/`, `/events/`) onto its parent, and some of those
+# segments are real class names today - `GroupDocs.Search.Index` above all. Anything a rule would
+# match but that is a LIVE page belongs in qa-reference.groupdocs.com.ignore_list.txt.
+#
+# ---------------------------------------------------------------------------------------
+# [2026-06-18] The site was consolidated to English-only. Every product used to be built
+# per-locale and served at /<product>/<locale>/... (English at /<product>/...), so strip the
+# locale segment - it sits SECOND, after the product family, unlike products.groupdocs.com
+# where the locale is the first path segment.
+#   /annotation/ru/net/ -> /annotation/net/        /annotation/ru/ -> /annotation/
+# Exactly 15 locales ever existed here (ar de el es fr hi id it ja ko nl ru sv tr zh), verified
+# against the pre-consolidation trees of the GroupDocs.<Product>-References repos, and localized
+# content existed only for the .NET platform. cs, hu, pl, pt, th, vi and zh-hant appeared in an
+# older copy of this file but never had content on this site - do not re-add them.
+# Both segments are enumerated rather than matched as [^/]+ so the rule cannot reach a path that
+# merely looks locale-shaped, and it runs FIRST so a localized URL is normalized before any of
+# the legacy patterns below can chew on it.
+rewrite ^/(annotation|assembly|classification|comparison|conversion|editor|markdown|merger|metadata|parser|redaction|search|signature|viewer|watermark)/(ar|de|el|es|fr|hi|id|it|ja|ko|nl|ru|sv|tr|zh)(/.*)?$ /$1$3 permanent;
+# ---------------------------------------------------------------------------------------
+rewrite ^/tutorials/(.*) https://tutorials.groupdocs.com/$1 permanent;
+rewrite ^/annotation/java/com.groupdocs.annotation.common.exception.class-use/AnnotatorException http://qa-reference.groupdocs.com/annotation/java/com.groupdocs.annotation.exceptions/annotatorexception/ permanent;
+rewrite ^/watermark/net/groupdocs.watermark.common.removeonlylistbase/1(.*) http://qa-reference.groupdocs.com/watermark/net/groupdocs.watermark.common/removeonlylistbase-1/ permanent;
+rewrite ^/annotation/java/com.groupdocs.annotation.common.license/package-frame http://qa-reference.groupdocs.com/annotation/java/com.groupdocs.annotation.license/ permanent;
+rewrite ^/annotation/java/com.groupdocs.annotation.domain/PageData http://qa-reference.groupdocs.com/annotation/java/ permanent;
+rewrite ^/annotation/java/com.groupdocs.annotation.handler/package-frame http://qa-reference.groupdocs.com/annotation/java/ permanent;
+rewrite ^/annotation/net/groupdocs.annotation.legacy.domain/annotationtype http://qa-reference.groupdocs.com/annotation/net/ permanent;
+rewrite ^/comparison/java/com.groupdocs.comparison/metered http://qa-reference.groupdocs.com/comparison/java/ permanent;
+rewrite ^/comparison/java/groupdocs.comparison/metered http://qa-reference.groupdocs.com/comparison/java/ permanent;
+rewrite ^/conversion/net/groupdocs.conversion.options.save/imagesaveoptions/properties/psdoptions http://qa-reference.groupdocs.com/conversion/net/ permanent;
+rewrite ^/metadata/java/com.groupdocs.metadata/Mp3Format http://qa-reference.groupdocs.com/metadata/java/ permanent;
+rewrite ^/viewer/java/com.groupdocs.viewer.domain/PageData http://qa-reference.groupdocs.com/viewer/java/ permanent;
+rewrite ^/viewer/net/groupdocs.viewer.legacy.domain/pagedata http://qa-reference.groupdocs.com/viewer/net permanent;
+rewrite ^/watermark/java/com.groupdocs.watermark/TextFormattingSearchCriteria http://qa-reference.groupdocs.com/watermark/java/com.groupdocs.watermark.legacy/textformattingsearchcriteria/ permanent;
+rewrite ^/comparison/java/com.groupdocs.comparison.class-use/package-summary http://qa-reference.groupdocs.com/comparison/java/com.groupdocs.comparison/ permanent;
+rewrite ^/conversion/java/com.groupdocs.conversion.options.load.class-use/package-summary http://qa-reference.groupdocs.com/conversion/java/com.groupdocs.conversion.options.load/ permanent;
+rewrite ^/editor/net/groupdocs.editor.htmlcss.resourcess http://qa-reference.groupdocs.com/editor/net/groupdocs.editor.htmlcss.resources/ permanent;
+rewrite ^/merger/java/com.groupdocs.merger.domain.options/PageSplitMode http://qa-reference.groupdocs.com/merger/java/com.groupdocs.merger.domain.options/splitmode/ permanent;
+rewrite ^/merger/java/com.groupdocs.merger.domain.options/PageSplitOptions http://qa-reference.groupdocs.com/merger/java/com.groupdocs.merger.domain.options/splitoptions/ permanent;
+rewrite ^/parser/net/groupdocs.parser.formatters.documentpartformatter/1/methods/gettext/index http://qa-reference.groupdocs.com/parser/net permanent;
+rewrite ^/viewer/net/groupdocs.viewer.converter.options/emailfield/fields/email http://qa-reference.groupdocs.com/viewer/net/groupdocs.viewer.options/field/email/ permanent;
+rewrite ^/conversion/java/groupdocs.conversion.filetypes/spreadsheetfiletype http://qa-reference.groupdocs.com/conversion/java/com.groupdocs.conversion.filetypes/ permanent;
+rewrite ^/annotation/net/groupdocs.annotation.models.annotationmodels/searchtextannotation http://qa-reference.groupdocs.com/annotation/net/groupdocs.annotation.models/ permanent;
+rewrite ^/conversion/net/groupdocs.conversion.options.convert.convertoptions/1/constructors/1 http://qa-reference.groupdocs.com/conversion/net/groupdocs.conversion.options.convert/convertoptions/ permanent;
+rewrite ^/conversion/net/groupdocs.conversion.options.load/xmlloadoptions/properties/format http://qa-reference.groupdocs.com/conversion/net/groupdocs.conversion.options.load/dataloadoptions/format/ permanent;
+rewrite ^/annotation/net/com.groupdocs.annotation(.*) http://qa-reference.groupdocs.com/annotation/net/groupdocs.annotation$1 permanent;
+rewrite ^/assembly/java/groupdocs.assembly(.*) http://qa-reference.groupdocs.com/assembly/java/com.groupdocs.assembly$1 permanent;
+rewrite ^/merger/java/groupdocs.merger(.*) http://qa-reference.groupdocs.com/merger/java/com.groupdocs.merger$1 permanent;
+rewrite ^/conversion/java/groupdocs.conversion(.*) http://qa-reference.groupdocs.com/conversion/java/com.groupdocs.conversion$1 permanent;
+rewrite ^/watermark/java/com.groupdocs.watermark.legacy(.*) http://qa-reference.groupdocs.com/watermark/java/com.groupdocs.watermark/ permanent;
+rewrite ^/watermark/java/com.groupdocs.watermark/(Document|DocumentPart|RemoveOnlyListBase) http://qa-reference.groupdocs.com/watermark/java/com.groupdocs.watermark/ permanent;
+rewrite ^/(net|java)/(viewer|annotation|conversion|comparison|signature|assembly|metadata|search|parser|watermark|editor|merger|redaction|classification)(.*) http://qa-reference.groupdocs.com/$2/$1$3 permanent;
+rewrite ^/java/(.*?/)(.*?/)(.*?/)([a-zA-Z0-9_]+) http://qa-reference.groupdocs.com/$1java/$2$4 permanent;
+rewrite ^/productfamily/([_0-9a-z-]+) http://qa-reference.groupdocs.com/$1 permanent;
+rewrite ^/(.*)/index/?$ http://qa-reference.groupdocs.com/$1 permanent;
+rewrite ^/(.*)/(methods|constructors|properties|fields|events)/?$ http://qa-reference.groupdocs.com/$1 permanent;
+rewrite ^/(.*?/net)/([^.]+).([^.]+).([^.]+)/(.*)/methods/([0-9]+) http://qa-reference.groupdocs.com/$1/$2.$3/$4/$5#$5_$6 permanent;
+rewrite ^/net/(.*?)/([^.]+).([^.]+).([^.]+)/(.*)/methods/([0-9]+) http://qa-reference.groupdocs.com/$1/net/$2.$3/$4/$5#$5_$6 permanent;
+rewrite ^/(.*?/net)/([^.]+).([^.]+).([^.]+).([^.]+)/(.*)/methods/([0-9]+) http://qa-reference.groupdocs.com/$1/$2.$3.$4/$5/$6#$6_$7 permanent;
+rewrite ^/net/(.*?)/([^.]+).([^.]+).([^.]+).([^.]+)/(.*)/methods/([0-9]+) http://qa-reference.groupdocs.com/$1/net/$2.$3.$4/$5/$6#$6_$7 permanent;
+rewrite ^/(.*?/net)/([^.]+).([^.]+).([^.]+).([^.]+).([^.]+)/(.*)/methods/([0-9]+) http://qa-reference.groupdocs.com/$1/$2.$3.$4.$5/$6/$7#$7_$8 permanent;
+rewrite ^/net/(.*?)/([^.]+).([^.]+).([^.]+).([^.]+).([^.]+)/(.*)/methods/([0-9]+) http://qa-reference.groupdocs.com/$1/net/$2.$3.$4.$5/$6/$7#$7_$8 permanent;
+rewrite ^/(.*?/net)/(.*?)/methods/(.*) http://qa-reference.groupdocs.com/$1/$2/$3#$3 permanent;
+rewrite ^/net/(.*?)/(.*?)/methods/(.*) http://qa-reference.groupdocs.com/$1/net/$2/$3#$3 permanent;
+rewrite ^/(.*?/net)/([^.]+).([^.]+)/(.*)/fields/(.*) http://qa-reference.groupdocs.com/$1/$2.$3/$4/$5 permanent;
+rewrite ^/(.*?/net)/([^.]+).([^.]+).([^.]+)/(.*)/fields/(.*) http://qa-reference.groupdocs.com/$1/$2.$3.$4/$5/$6 permanent;
+rewrite ^/(.*?/net)/([^.]+).([^.]+).([^.]+).([^.]+)/(.*)/fields/(.*) http://qa-reference.groupdocs.com/$1/$2.$3.$4/$5/$6_$7 permanent;
+rewrite ^/(.*?/net)/([^.]+).([^.]+).([^.]+).([^.]+).([^.]+)/(.*)/fields/(.*) http://qa-reference.groupdocs.com/$1/$2.$3.$4/$5/$6_$7_$8 permanent;
+rewrite ^/net/(.*?)/([^.]+).([^.]+).([^.]+).([^.]+).([^.]+)/(.*)/fields/(.*) http://qa-reference.groupdocs.com/$1/net/$2.$3.$4/$5/$6_$7_$8 permanent;
+rewrite ^/(.*?/net)/(.*?)/(.*?)/(?:constructors)/(main) http://qa-reference.groupdocs.com/$1/$2/$3/$3#constructor permanent;
+rewrite ^/net/(.*?)/(.*?)/(.*?)/(?:constructors)/(main) http://qa-reference.groupdocs.com/$1/net/$2/$3/$3#constructor permanent;
+rewrite ^/(.*?/net)/(.*?)/(.*?)/(?:constructors)/(\d+) http://qa-reference.groupdocs.com/$1/$2/$3/$3#constructor_$4 permanent;
+rewrite ^/net/(.*?)/(.*?)/(.*?)/(?:constructors)/(\d+) http://qa-reference.groupdocs.com/$1/net/$2/$3/$3#constructor_$4 permanent;
+rewrite ^/(.*?/net)/(.*?)/(?:properties|methods|constructors|fields|events)/(.*) http://qa-reference.groupdocs.com/$1/$2/$3/ permanent;
+rewrite ^/net/(.*?)/(.*?)/(?:properties|methods|constructors|fields|events)/(.*) http://qa-reference.groupdocs.com/$1/net/$2/$3/ permanent;
+rewrite ^/(.*)/package-summary http://qa-reference.groupdocs.com/$1/ permanent;
+rewrite ^/admin(.*) https://reference3.groupdocs.com/admin$1 permanent;

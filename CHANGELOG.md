@@ -10,6 +10,9 @@ tags), so changes accumulate under **[Unreleased]**.
 ## [Unreleased]
 
 ### Changed
+- **Staging moved from `reference2.groupdocs.com` (AWS) to QA Ceph S3 (`qa-reference-groupdocs-com`).** Deploy
+  workflows upload with `aws s3 sync` and no longer invalidate CloudFront. The staging redirect and ignore lists
+  are renamed to `qa-reference.groupdocs.com.*`.
 - **GroupDocs.Metadata's getting-started tabs follow its 26.12 Python release.** The Python tab stays the
   products.groupdocs.com hero character for character, which now prints `info.file_type.file_format.name`: the format
   is an `IntEnum`, and from Python 3.11 an f-string printed `File format: 2` where 3.10 printed

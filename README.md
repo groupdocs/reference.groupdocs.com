@@ -3,7 +3,7 @@
 Source for **[reference.groupdocs.com](https://reference.groupdocs.com/)** — the GroupDocs API
 reference site. It publishes the class-library API references for 15 GroupDocs products across
 .NET, Java, Node.js, and Python (via .NET). The site is built with [Hugo](https://gohugo.io/)
-(extended, **0.101.0**), is **English-only**, and deploys to AWS S3 + CloudFront.
+(extended, **0.101.0**), is **English-only**, and deploys to Ceph S3 + BunnyCDN (production) and QA Ceph S3 (staging).
 
 ## How it's structured
 
@@ -14,7 +14,7 @@ Each product is an **independent Hugo build** that is published under its own pa
 ```
 config/sites/groupdocs/<product>/   # one config tree per product (+ a `home` tree)
   _default/config.toml              # shared settings, English-only, baseURL = "/<product>"
-  staging/config.toml               # → reference2.groupdocs.com (QA)   [Stage S3 target]
+  staging/config.toml               # → qa-reference.groupdocs.com (QA)
   production/config.toml            # → reference.groupdocs.com (prod)  [Production S3 target]
 content/sites/groupdocs/<product>/
   english/                          # all content (English only)
@@ -101,7 +101,7 @@ CI is a thin, reusable pipeline:
 - `.github/workflows/resolve_targets.yml` — the single place the branch/marker routing rule lives;
   every deploy workflow calls it.
 - `.github/workflows/deploy_product.yml` — reusable build + deploy for one product (Hugo build →
-  resolve links → ugly URLs → `hugo deploy` to S3 → CloudFront invalidation).
+  resolve links → ugly URLs → `aws s3 sync` → BunnyCDN purge on production).
 - `.github/workflows/deploy_<product>.yml` — one thin runner per product (path-filtered triggers).
 - `.github/workflows/deploy_all.yml` — orchestrator (matrix over all products; also triggered by
   `themes/**` changes).
@@ -110,8 +110,8 @@ CI is a thin, reusable pipeline:
 
 | Commit on `main`             | Environment            | Host                                  | S3 target             |
 | ---------------------------- | ---------------------- | ------------------------------------- | --------------------- |
-| no marker, or `[deploy-qa]`  | staging                | reference2.groupdocs.com (QA)         | `Stage`               |
-| contains `[deploy-prod]`     | staging, then production | reference2 → reference.groupdocs.com | `Stage` → `Production` |
+| no marker, or `[deploy-qa]`  | staging                | qa-reference.groupdocs.com (QA)       | `Stage`               |
+| contains `[deploy-prod]`     | staging, then production | qa-reference → reference.groupdocs.com | `Stage` → `Production` |
 | manual run                   | whichever you pick     | —                                     | —                     |
 
 Production is opt-in — nothing goes live without an explicit marker or a manual run. The marker matches

@@ -6,7 +6,7 @@ obvious from the code.
 
 ## What this is
 - API references for **15 products** across **.NET, Java, Node.js, Python (via .NET)**. English-only.
-- Hugo **extended 0.101.0**. Deploys to **AWS S3 + CloudFront**.
+- Hugo **extended 0.101.0**. Production is **Ceph S3 + BunnyCDN**; staging is **QA Ceph S3**.
 - Products: `annotation, assembly, classification, comparison, conversion, editor, markdown,
   merger, metadata, parser, redaction, search, signature, viewer, watermark` (+ a `home` site-root build).
 
@@ -17,8 +17,8 @@ obvious from the code.
 - Per-product build: `hugo --configDir config/sites/groupdocs/<product> --environment <staging|production> --minify`.
 - **baseURL**: production product config sets the full host (`https://reference.groupdocs.com/<product>`);
   staging inherits `_default` (`/<product>`, root-relative). Home build sets the host per env
-  (`production` → `https://reference.groupdocs.com/`, `staging` → `https://reference2.groupdocs.com/`),
-  deploys to the **bucket root** with `--maxDeletes 0`.
+  (`production` → `https://reference.groupdocs.com/`, `staging` → `http://qa-reference.groupdocs.com/`),
+  deploys to the **bucket root** and never deletes (`max_deletes: '0'`).
 
 ## Branches & deploy
 - **One branch: `main`.** There is no `production` branch. Where a change deploys is decided by its
@@ -26,8 +26,8 @@ obvious from the code.
 
   | Commit on `main` | Deploys to | Host |
   | --- | --- | --- |
-  | no marker, or `[deploy-qa]` | staging only | reference2.groupdocs.com |
-  | contains `[deploy-prod]` | staging, **then** production | reference2 → reference.groupdocs.com |
+  | no marker, or `[deploy-qa]` | staging only | qa-reference.groupdocs.com |
+  | contains `[deploy-prod]` | staging, **then** production | qa-reference → reference.groupdocs.com |
   | (manual run) | whichever environment you pick | — |
 
   Production is always **opt-in**: nothing reaches the live site without an explicit marker or a manual run.
@@ -47,7 +47,7 @@ obvious from the code.
   - `deploy_product.yml` — reusable build+deploy for one product (inputs: `product_family`, `environment`,
     `invalidate_paths`, `max_deletes`). Post-build order: **build → `scripts/resolve_md_links.py` →
     `scripts/move_md_to_ugly_urls.sh` → (non-home) copy `public/index.md` to bucket-root `/<product>.md` + `rm public/index.md`
-    → `hugo deploy` → CloudFront invalidate**.
+    → `aws s3 sync` → BunnyCDN purge (production)**.
   - `deploy_<product>.yml` (×15) — triggers on `content/sites/groupdocs/<product>/**` push. Runs
     `targets` → `staging` → `production` as separate jobs, so a production deploy is gated on a
     successful staging build.
@@ -66,7 +66,8 @@ obvious from the code.
     `AUTO_PROMOTE_VERSIONS` repo variable, **off by default** — under one branch a production run publishes
     every product's current content, not just version strings. It pushes with `GITHUB_TOKEN`, whose pushes do
     not trigger other workflows, so it calls the deploy jobs itself; a marker in its message would be inert.
-- Secrets: `ACCESS_KEY`/`SECRET_ACCESS` (S3), `AWS_DISTRIBUTION_PROD` (prod) / `AWS_DISTRIBUTION` (staging) CloudFront.
+- Secrets: `CEPH_S3_LIVE_*` (production), `CEPH_S3_QA_*` (staging), `BUNNY_API_KEY` (purge). `ACCESS_KEY`/`SECRET_ACCESS`
+  and `AWS_DISTRIBUTION_PROD` are still used by the prod run of `deploy_redirects.yml`.
 
 ## Content model
 - All content lives under `content/sites/groupdocs/<product>/english/` as **`_index.md` section bundles**,

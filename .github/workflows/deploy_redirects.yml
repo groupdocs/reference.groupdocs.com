@@ -1,7 +1,7 @@
 name: Deploy Redirects
 
 # Publishes redirects/redirects.map to the S3 static-website bucket as per-object 301s
-# (x-amz-website-redirect-location), then invalidates CloudFront. Manual, re-runnable.
+# (x-amz-website-redirect-location). qa = QA Ceph S3; prod = AWS S3 + CloudFront invalidation. Manual, re-runnable.
 # reference.groupdocs.com = AWS S3 (static-website) + CloudFront; the website endpoint honours
 # per-object redirects. Run QA first and check the verify output before running prod.
 on:
@@ -32,19 +32,20 @@ jobs:
             echo "verify_base=https://reference.groupdocs.com" >> $GITHUB_OUTPUT
             echo "cf_secret=PROD" >> $GITHUB_OUTPUT
           else
-            echo "bucket=reference2.groupdocs.com"         >> $GITHUB_OUTPUT
-            echo "verify_base=https://reference2.groupdocs.com" >> $GITHUB_OUTPUT
-            echo "cf_secret=STAGE" >> $GITHUB_OUTPUT
+            echo "bucket=qa-reference-groupdocs-com"      >> $GITHUB_OUTPUT
+            echo "AWS_ENDPOINT_URL=https://s3-qa.dynabic.com" >> $GITHUB_ENV
+            echo "OBJECT_ACL=public-read"                 >> $GITHUB_ENV
+            echo "verify_base=http://qa-reference.groupdocs.com" >> $GITHUB_OUTPUT
           fi
 
       - name: Apply redirects
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.SECRET_ACCESS }}
+          AWS_ACCESS_KEY_ID: ${{ inputs.environment == 'prod' && secrets.ACCESS_KEY || secrets.CEPH_S3_QA_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ inputs.environment == 'prod' && secrets.SECRET_ACCESS || secrets.CEPH_S3_QA_SECRET_KEY }}
           BUCKET: ${{ steps.cfg.outputs.bucket }}
-          REGION: us-west-2
+          REGION: ${{ inputs.environment == 'prod' && 'us-west-2' || 'us-east-1' }}
           VERIFY_BASE: ${{ steps.cfg.outputs.verify_base }}
-          CF_DISTRIBUTION: ${{ steps.cfg.outputs.cf_secret == 'PROD' && secrets.AWS_DISTRIBUTION_PROD || secrets.AWS_DISTRIBUTION }}
+          CF_DISTRIBUTION: ${{ steps.cfg.outputs.cf_secret == 'PROD' && secrets.AWS_DISTRIBUTION_PROD || '' }}
         run: |
           chmod +x ./scripts/deploy_redirects.sh
           ./scripts/deploy_redirects.sh
