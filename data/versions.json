@@ -68,7 +68,7 @@
     }
   },
   "conversion": {
-    "latest": "26.11.0",
+    "latest": "26.12.0",
     "platforms": {
       "java": {
         "url": "https://releases.groupdocs.com/conversion/java/release-notes/",
@@ -80,7 +80,7 @@
       },
       "node": {
         "url": "https://releases.groupdocs.com/conversion/nodejs-java/release-notes/",
-        "version": "25.11.0"
+        "version": "26.12.0"
       },
       "python": {
         "url": "https://releases.groupdocs.com/conversion/python-net/release-notes/",
