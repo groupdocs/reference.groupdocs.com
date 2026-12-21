@@ -3,7 +3,7 @@ title: PageSize
 second_title: GroupDocs.Conversion for .NET API Reference
 description: Specifies page size
 type: docs
-weight: 3050
+weight: 3070
 url: /net/groupdocs.conversion.options/pagesize/
 ---
 

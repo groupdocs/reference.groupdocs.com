@@ -49,6 +49,8 @@ The namespace provides classes to specify additional options for document loadin
 | [PresentationCommentsPosition](./presentationcommentsposition) | Represents the way comments are printed with the slide. |
 | [PresentationLoadOptions](./presentationloadoptions) | Options for loading Presentation documents. |
 | [PresentationNotesPosition](./presentationnotesposition) | Represents the way notes are printed with the slide. |
+| [ProjectManagementLoadOptions](./projectmanagementloadoptions) | Options for loading project files: MPP, MPT, MPX and XER. |
+| [ProjectManagementTimescale](./projectmanagementtimescale) | Represents the timescale the Gantt chart of a project file is drawn in when it is converted to a graphical format: PDF, an image, SVG or HTML, and every format built from the project's PDF. |
 | [PublisherLoadOptions](./publisherloadoptions) | Options for loading Publisher documents. |
 | [RasterImageLoadOptions](./rasterimageloadoptions) | Options for loading Image documents. |
 | [SpreadsheetLoadOptions](./spreadsheetloadoptions) | Options for loading Spreadsheet documents. |

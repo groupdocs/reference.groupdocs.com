@@ -3,7 +3,7 @@ title: WordProcessingCommentDisplay
 second_title: GroupDocs.Conversion for .NET API Reference
 description: Specifies the rendering mode for document comments.
 type: docs
-weight: 3010
+weight: 3030
 url: /net/groupdocs.conversion.options.load/wordprocessingcommentdisplay/
 ---
 

@@ -32,6 +32,10 @@ public class SpreadsheetDocumentInfo : DocumentInfo
 | [Worksheets](../../groupdocs.conversion.contracts/spreadsheetdocumentinfo/worksheets) { get; } | Worksheets names |
 | [WorksheetsCount](../../groupdocs.conversion.contracts/spreadsheetdocumentinfo/worksheetscount) { get; } | Gets worksheets count |
 
+### Remarks
+
+[`PagesCount`](../documentinfo/pagescount) counts the worksheets a conversion processes under the load options the document was loaded with: the visible worksheets, every worksheet when [`ShowHiddenSheets`](../../groupdocs.conversion.options.load/spreadsheetloadoptions/showhiddensheets) is set, narrowed to the worksheets [`SheetIndexes`](../../groupdocs.conversion.options.load/spreadsheetloadoptions/sheetindexes) or, when no indexes are given, [`Sheets`](../../groupdocs.conversion.options.load/spreadsheetloadoptions/sheets) name. These are the worksheets that [`PageNumber`](../../groupdocs.conversion.options.convert/ipagedconvertoptions/pagenumber) and [`Pages`](../../groupdocs.conversion.options.convert/ipagerangedconvertoptions/pages) select, in workbook order. The count does not predict how many printed pages a conversion emits: a worksheet that prints on several pages counts once.
+
 ### See Also
 
 * class [DocumentInfo](../documentinfo)
