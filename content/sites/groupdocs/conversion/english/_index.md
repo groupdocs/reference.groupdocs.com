@@ -12,20 +12,20 @@ lead: "Convert between 170+ document and image formats — PDF, Office, CAD, ema
 
 platforms:
   - name: ".NET"
-    version: "26.8.0"
-    versionUrl: "https://www.nuget.org/packages/groupdocs.conversion/26.8.0"
+    version: "26.11.0"
+    versionUrl: "https://www.nuget.org/packages/groupdocs.conversion/26.11.0"
     key: net
     ref: "/net/"
     install: "dotnet add package GroupDocs.Conversion"
   - name: "Java"
-    version: "26.7.1"
-    versionUrl: "https://releases.groupdocs.com/java/repo/com/groupdocs/groupdocs-conversion/26.7.1/"
+    version: "26.11"
+    versionUrl: "https://releases.groupdocs.com/java/repo/com/groupdocs/groupdocs-conversion/26.11/"
     key: java
     ref: "/java/"
     install: "com.groupdocs:groupdocs-conversion"
   - name: "Node.js"
-    version: "25.11.0"
-    versionUrl: "https://www.npmjs.com/package/@groupdocs/groupdocs.conversion/v/25.11.0"
+    version: "26.12.0"
+    versionUrl: "https://www.npmjs.com/package/@groupdocs/groupdocs.conversion/v/26.12.0"
     key: nodejs
     ref: "/nodejs-java/"
   - name: "Python via .NET"
