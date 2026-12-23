@@ -89,7 +89,7 @@
     }
   },
   "editor": {
-    "latest": "26.7.0",
+    "latest": "26.12.0",
     "platforms": {
       "java": {
         "url": "https://releases.groupdocs.com/editor/java/release-notes/",
@@ -97,7 +97,7 @@
       },
       "net": {
         "url": "https://releases.groupdocs.com/editor/net/release-notes/",
-        "version": "26.6.1"
+        "version": "26.12.0"
       },
       "node": {
         "url": "https://releases.groupdocs.com/editor/nodejs-java/release-notes/",
