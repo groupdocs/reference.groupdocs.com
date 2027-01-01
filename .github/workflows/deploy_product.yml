@@ -4,6 +4,13 @@ name: Deploy Product
 # Builds with Hugo (theme is vendored in themes/docs — no separate checkout),
 # then publishes with `aws s3 sync`: staging -> QA Ceph S3 (no CDN);
 # production -> live Ceph S3 + BunnyCDN purge.
+#
+# Two jobs: `build` (GitHub-hosted) uploads the finished site as an artifact, and
+# `deploy` publishes it from a runner inside the hosting network. Since 2026-12-22
+# the storage endpoints reject signed requests from outside that network. Change the
+# deploy runner without editing workflows: set the repository variable
+# DEPLOY_RUNNER_LABELS to a JSON value, e.g. ["self-hosted","ceph-deploy"] (default)
+# or "ubuntu-latest".
 on:
   workflow_call:
     inputs:
@@ -32,8 +39,8 @@ on:
         default: ''
 
 jobs:
-  deploy:
-    name: Deploy ${{ inputs.product_family }} (${{ inputs.environment }})
+  build:
+    name: Build ${{ inputs.product_family }} (${{ inputs.environment }})
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -61,6 +68,32 @@ jobs:
         run: |
           chmod +x ./scripts/move_md_to_ugly_urls.sh
           ./scripts/move_md_to_ugly_urls.sh public
+
+      - name: Pack site
+        run: tar -cf site.tar -C public .
+
+      - name: Upload site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ inputs.product_family }}-${{ inputs.environment }}
+          path: site.tar
+          retention-days: 1
+          compression-level: 0
+
+  deploy:
+    name: Deploy ${{ inputs.product_family }} (${{ inputs.environment }})
+    needs: build
+    runs-on: ${{ fromJSON(vars.DEPLOY_RUNNER_LABELS || '["self-hosted","ceph-deploy"]') }}
+    steps:
+      - name: Download site
+        uses: actions/download-artifact@v4
+        with:
+          name: site-${{ inputs.product_family }}-${{ inputs.environment }}
+
+      - name: Unpack site
+        run: |
+          rm -rf public && mkdir public
+          tar -xf site.tar -C public
 
       # Production = Ceph S3 (reference-groupdocs-com) behind BunnyCDN + nginx-redirector.
       # Staging    = QA Ceph S3 (qa-reference-groupdocs-com), served directly (qa-reference.groupdocs.com).
@@ -146,3 +179,7 @@ jobs:
               --data-urlencode "url=https://reference.groupdocs.com$p" \
               "https://api.dynabic.com/bn/purge?async=true"
           done
+
+      - name: Clean up
+        if: always()
+        run: rm -rf public site.tar
